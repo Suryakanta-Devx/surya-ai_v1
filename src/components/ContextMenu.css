@@ -1,0 +1,100 @@
+.context-menu {
+  position: fixed;
+  background: #1a1a1a;
+  border: 1px solid #2d2d2d;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 193, 7, 0.1);
+  z-index: 1000;
+  min-width: 220px;
+  max-height: 70vh;
+  overflow-y: auto;
+  backdrop-filter: blur(10px);
+}
+
+.context-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.context-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.context-menu::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.context-menu::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.menu-item:hover {
+  background-color: #2d2d2d;
+  color: #ffc107;
+  border-left: 3px solid #ffc107;
+  padding-left: 13px;
+}
+
+.menu-item:active {
+  background-color: #333;
+}
+
+.menu-icon {
+  font-size: 18px;
+  min-width: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.menu-label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Animation for menu appearance */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(0, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.context-menu {
+  animation: slideIn 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .context-menu {
+    min-width: 200px;
+    max-height: 60vh;
+  }
+
+  .menu-item {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .menu-icon {
+    font-size: 16px;
+  }
+}
